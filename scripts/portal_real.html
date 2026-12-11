@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PORTAL LEGITIMO - se publica con HTTPS en el servidor interno 172.16.6.10 -->
+<title>Portal Corporativo 0682 - Acceso</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0a2540 0%, #16456b 100%);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card {
+    background: #fff; width: 380px; max-width: 92vw;
+    border-radius: 12px; padding: 38px 34px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  }
+  .logo {
+    font-size: 22px; font-weight: 700; color: #0a2540;
+    text-align: center; margin-bottom: 4px; letter-spacing: .5px;
+  }
+  .logo span { color: #1b7fc4; }
+  .secure {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 11px; color: #15803d; margin: 8px 0 0; font-weight: 600;
+  }
+  h1 { font-size: 19px; color: #0a2540; text-align: center; margin: 14px 0 2px; }
+  .sub { font-size: 13px; color: #6b7280; text-align: center; margin-bottom: 24px; }
+  label { display: block; font-size: 12px; color: #374151; margin: 14px 0 6px; font-weight: 600; }
+  input {
+    width: 100%; padding: 11px 12px; border: 1px solid #d1d5db;
+    border-radius: 8px; font-size: 14px; outline: none;
+  }
+  input:focus { border-color: #1b7fc4; box-shadow: 0 0 0 3px rgba(27,127,196,.15); }
+  button {
+    width: 100%; margin-top: 22px; padding: 12px;
+    background: #1b7fc4; color: #fff; border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: #156098; }
+  .foot { text-align: center; font-size: 11px; color: #9ca3af; margin-top: 22px; }
+  .link { text-align: center; font-size: 12px; margin-top: 14px; }
+  .link a { color: #1b7fc4; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">&#11042; Grupo <span>0682</span></div>
+    <div class="secure">&#128274; Conexión segura — portal.0682.lab</div>
+    <h1>Portal Interno</h1>
+    <!-- Ortografia correcta: "sesión" (en el clon dice "seción") -->
+    <p class="sub">Inicie sesión con sus credenciales corporativas</p>
+
+    <form method="POST" action="/auth" autocomplete="off">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" name="usuario" placeholder="nombre.apellido" required>
+
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" name="clave" placeholder="••••••••" required>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <div class="link"><a href="#">¿Olvidó su contraseña?</a></div>
+    <p class="foot">&copy; 2026 Grupo 0682 &middot; Departamento de TI &middot; Uso interno</p>
+  </div>
+</body>
+</html>
